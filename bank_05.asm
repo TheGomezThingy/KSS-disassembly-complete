@@ -3,7 +3,7 @@
 
 
 CODE_FN_058000:
-    JSL.L CODE_FL_05813A          ;$058000 |
+    JSL.L CalculateAverageObjectPosition          ;$058000 |
     LDA.W #$0000                  ;$058004 |
     LDX.W $3505                   ;$058007 |
     BEQ CODE_05800D               ;$05800A |
@@ -151,7 +151,7 @@ CODE_058115:
 CODE_058139:
     RTS                           ;$058139 |
 
-CODE_FL_05813A:
+CalculateAverageObjectPosition:
     LDA.W $34FF                   ;$05813A |
     CLC                           ;$05813D |
     ADC.W $34FB                   ;$05813E |

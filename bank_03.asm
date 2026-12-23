@@ -1,6 +1,9 @@
 
     ORG $038000
 
+; ActionScript helper: spawn an object at a signed offset from the caller.
+; Reads four words from the ActionScript stream, applies the X/Y offsets, and calls CreateNewObject.
+AS_SpawnObjectAtOffset:
     JSL.L AS_ReadWord_L           ;$038000 |
     PHA                           ;$038004 |
     JSL.L AS_ReadWord_L           ;$038005 |

@@ -1,4 +1,5 @@
-; TODO - This would be better if it had labels...
+; SPC700 sound engine, uploaded to $0700.
+; Labels mark the main routines, sequence command table, and command handlers.
 
 spcblock $0700 nspc
 
@@ -27,6 +28,7 @@ MOV $FA,A
 MOV $43,A
 MOV A,#$01
 MOV $F1,A
+SPCEngine_MainLoop:
 MOV $F6,$02
 MOV $02,$F6
 MOV $F7,$03
@@ -107,6 +109,7 @@ BNE $07C6
 CMP $F7,#$78
 BNE $07C6
 BRA $07C4
+SPCEngine_HandleNoteOn:
 CMP A,#$CA
 BCC $07E4
 SBC A,#$9E
@@ -156,6 +159,7 @@ CLRC
 ADC A,$91+X
 CALL $0D31
 CALL $0D48
+SPCEngine_WriteVoicePitch:
 MOV Y,#$00
 MOV A,$1D
 SETC
@@ -231,15 +235,18 @@ MOV A,$12
 CALL $08C3
 INC Y
 MOV A,$13
+SPCEngine_WriteDSPRegister:
 PUSH A
 MOV A,$38
 AND A,$17
 POP A
 BNE $08CF
+SPCEngine_WriteDSPRegisterUnchecked:
 MOV $F2,Y
 MOV $F3,A
 RET
 
+SPCEngine_ReadSequenceWord:
 MOV Y,#$00
 MOV A,($30)+Y
 INCW $30
@@ -259,6 +266,7 @@ MOV Y,A
 MOV A,$38FE+X
 MOVW $30,YA
 MOV $0C,#$02
+SPCEngine_MarkInactiveVoices:
 MOV A,$17
 EOR A,#$FF
 TSET $0037,A
@@ -283,6 +291,7 @@ MOV $49,#$C0
 MOV $43,#$20
 RET
 
+SPCEngine_ProcessPortCommand:
 MOV Y,$08
 MOV A,$00
 CMP A,#$FD
@@ -464,6 +473,7 @@ ASL $38
 BNE $0A78
 RET
 
+SPCEngine_WriteDSPVoiceVolume:
 PUSH A
 MOV A,$32
 AND A,$38
@@ -475,6 +485,7 @@ MOV $F2,A
 MOV $F3,Y
 RET
 
+SPCEngine_DispatchSequenceCommand:
 ASL A
 MOV Y,A
 MOV A,$0A01+Y
@@ -486,26 +497,34 @@ LSR A
 MOV Y,A
 MOV A,$0A96+Y
 BEQ $0ABE
+SPCEngine_ReadSequenceByte:
 MOV A,($20+X)
+SPCEngine_SkipSequenceByte:
 INC $20+X
 BNE $0ABE
 INC $21+X
 MOV Y,A
+SPCEngine_Command_FA:
 RET
 
-; $0AC0
+; Sequence command handler addresses for commands $E0-$FA (27 words).
+SPCEngine_SequenceCommandTable:
 db $11, $0B, $77, $0B, $85, $0B, $9E, $0B
 db $AA, $0B, $C5, $0B, $CA, $0B, $DE, $0B
 db $E3, $0B, $F5, $0B, $F8, $0B, $FC, $0B
 db $08, $0C, $29, $0C, $32, $0C, $4F, $0C
 db $B5, $0B, $0B, $0C, $0F, $0C, $25, $0C
 db $4B, $0C, $72, $0C, $A6, $0C, $AD, $0C
-db $85, $0C, $21, $0D, $BF, $0A, $01, $01
+db $85, $0C, $21, $0D, $BF, $0A
+; One byte per command (0-3), read by SPCEngine_DispatchSequenceCommand.
+SPCEngine_SequenceCommandData:
+db $01, $01
 db $02, $03, $00, $01, $02, $01, $02, $01
 db $01, $03, $00, $01, $02, $03, $01, $03
 db $03, $00, $01, $03, $00, $03, $03, $03
 db $01
 
+SPCEngine_Command_E0:
 MOV $0211+X,A
 MOV Y,#$06
 MUL YA
@@ -548,6 +567,7 @@ MOV A,($10)+Y
 MOV $0220+X,A
 RET
 
+SPCEngine_ResetVoice:
 MOV A,#$00
 MOV $0211+X,A
 MOV $02C1+X,A
@@ -558,6 +578,7 @@ MOV $B1+X,A
 DEC A
 MOV $0251+X,A
 MOV A,#$0A
+SPCEngine_Command_E1:
 MOV $02A1+X,A
 AND A,#$1F
 MOV $0281+X,A
@@ -565,6 +586,7 @@ MOV A,#$00
 MOV $0280+X,A
 RET
 
+SPCEngine_Command_E2:
 MOV $71+X,A
 PUSH A
 CALL $0AB6
@@ -578,16 +600,19 @@ MOV A,Y
 MOV $0291+X,A
 RET
 
+SPCEngine_Command_E3:
 MOV $0100+X,A
 CALL $0AB6
 MOV $02F1+X,A
 CALL $0AB6
+SPCEngine_Command_E4:
 MOV $A1+X,A
 MOV $0130+X,A
 MOV A,#$00
 MOV $0121+X,A
 RET
 
+SPCEngine_Command_F0:
 MOV $0121+X,A
 PUSH A
 MOV Y,#$00
@@ -598,10 +623,12 @@ MOV X,$35
 MOV $0131+X,A
 RET
 
+SPCEngine_Command_E5:
 MOV A,#$00
 MOVW $48,YA
 RET
 
+SPCEngine_Command_E6:
 MOV $4A,A
 CALL $0AB6
 MOV $4B,A
@@ -613,10 +640,12 @@ MOVW $4C,YA
 MOV X,$35
 RET
 
+SPCEngine_Command_E7:
 MOV A,#$00
 MOVW $42,YA
 RET
 
+SPCEngine_Command_E8:
 MOV $44,A
 CALL $0AB6
 MOV $45,A
@@ -627,21 +656,27 @@ CALL $0D50
 MOVW $46,YA
 RET
 
+SPCEngine_Command_E9:
 MOV $40,A
 RET
 
+SPCEngine_Command_EA:
 MOV $0101+X,A
 RET
 
+SPCEngine_Command_EB:
 MOV $0120+X,A
 CALL $0AB6
 MOV $0111+X,A
 CALL $0AB6
+SPCEngine_Command_EC:
 MOV $B1+X,A
 RET
 
+SPCEngine_Command_F1:
 MOV A,#$01
 BRA $0C11
+SPCEngine_Command_F2:
 MOV A,#$00
 MOV $02E0+X,A
 MOV A,Y
@@ -652,14 +687,17 @@ CALL $0AB6
 MOV $02E1+X,A
 RET
 
+SPCEngine_Command_F3:
 MOV $02D0+X,A
 RET
 
+SPCEngine_Command_ED:
 MOV $0251+X,A
 MOV A,#$00
 MOV $0250+X,A
 RET
 
+SPCEngine_Command_EE:
 MOV $70+X,A
 PUSH A
 CALL $0AB6
@@ -673,9 +711,11 @@ MOV A,Y
 MOV $0261+X,A
 RET
 
+SPCEngine_Command_F4:
 MOV $02C1+X,A
 RET
 
+SPCEngine_Command_EF:
 MOV $0240+X,A
 CALL $0AB6
 MOV $0241+X,A
@@ -685,12 +725,14 @@ MOV A,$20+X
 MOV $0230+X,A
 MOV A,$21+X
 MOV $0231+X,A
+SPCEngine_RestoreVoiceLoopPointer:
 MOV A,$0240+X
 MOV $20+X,A
 MOV A,$0241+X
 MOV $21+X,A
 RET
 
+SPCEngine_Command_F5:
 MOV $3B,A
 CALL $0AB6
 MOV A,#$00
@@ -701,6 +743,7 @@ MOVW $52,YA
 CLR1 $39.5
 RET
 
+SPCEngine_Command_F8:
 MOV $58,A
 CALL $0AB6
 MOV $59,A
@@ -718,11 +761,13 @@ CALL $0D50
 MOVW $56,YA
 RET
 
+SPCEngine_Command_F6:
 MOVW $50,YA
 MOVW $52,YA
 SET1 $39.5
 RET
 
+SPCEngine_Command_F7:
 CALL $0CCF
 CALL $0AB6
 MOV $3F,A
@@ -742,6 +787,7 @@ BPL $0CBE
 MOV X,$35
 RET
 
+SPCEngine_ConfigureEcho:
 MOV $3E,A
 MOV Y,#$7D
 MOV $F2,Y
@@ -776,6 +822,7 @@ MOV $F2,#$6D
 MOV $F3,A
 RET
 
+SPCEngine_LoadPitchEffect:
 MOV A,$80+X
 BNE $0D47
 MOV A,($20+X)
@@ -783,6 +830,7 @@ CMP A,#$F9
 BNE $0D47
 CALL $0AB8
 CALL $0AB6
+SPCEngine_Command_F9:
 MOV $81+X,A
 CALL $0AB6
 MOV $80+X,A
@@ -790,6 +838,7 @@ CALL $0AB6
 CLRC
 ADC A,$40
 ADC A,$0101+X
+SPCEngine_SetPitchSlideTarget:
 AND A,#$7F
 MOV $02C0+X,A
 SETC
@@ -803,12 +852,14 @@ MOV A,Y
 MOV $02B1+X,A
 RET
 
+SPCEngine_LoadCurrentPitch:
 MOV A,$91+X
 MOV Y,A
 MOV A,$90+X
 MOVW $1C,YA
 RET
 
+SPCEngine_CalculatePitchDelta:
 NOTC
 ROR $1E
 BPL $0D58
@@ -821,12 +872,14 @@ MOV A,#$00
 DIV YA,X
 POP Y
 MOV X,$35
+SPCEngine_ApplyPitchDirection:
 BBC $1E.7,$0D6B
 MOVW $10,YA
 MOVW YA,$1A
 SUBW YA,$10
 RET
 
+SPCEngine_UpdateVoiceOutput:
 MOV A,$70+X
 BEQ $0D94
 OR $4E,$38
@@ -890,6 +943,7 @@ MOV A,$0281+X
 MOV Y,A
 MOV A,$0280+X
 MOVW $1C,YA
+SPCEngine_CalculateVoiceVolume:
 CALL $0E16
 MOV $D0+X,A
 MOV Y,#$14
@@ -900,6 +954,7 @@ CALL $0E16
 MOV $D1+X,A
 RET
 
+SPCEngine_ScaleEnvelopeValue:
 MOV Y,$1D
 MOV A,$10E8+Y
 SETC
@@ -923,6 +978,7 @@ EOR A,#$FF
 INC A
 RET
 
+SPCEngine_ProcessVoiceSequence:
 MOV A,$61+X
 BEQ $0EA4
 DEC $61+X
@@ -1019,6 +1075,7 @@ MOV A,$02F0+X
 CLRC
 ADC A,$02F1+X
 MOV $02F0+X,A
+SPCEngine_UpdateVoiceParameters:
 MOV $1E,A
 ASL A
 ASL A
@@ -1040,6 +1097,7 @@ INC $A0+X
 BBS $1F.7,$0F1C
 RET
 
+SPCEngine_UpdateVoice:
 CLR1 $1F.7
 MOV A,$B1+X
 BEQ $0F34
@@ -1079,6 +1137,7 @@ MOV A,Y
 CLRC
 ADC A,$02F0+X
 JMP $0F01
+SPCEngine_AddPitchOffset:
 SET1 $1F.7
 MOV $1E,Y
 CALL $0D62
@@ -1091,11 +1150,13 @@ MOV Y,$41
 POP A
 MUL YA
 ADDW YA,$10
+SPCEngine_ApplyPitchOffsetWithDirection:
 CALL $0D62
 ADDW YA,$1C
 MOVW $1C,YA
 RET
 
+SPCEngine_CalculateVolumeScale:
 SET1 $1F.7
 MOV Y,$41
 MOV A,$0111+X
@@ -1103,6 +1164,7 @@ MUL YA
 MOV A,Y
 CLRC
 ADC A,$0110+X
+SPCEngine_ScaleVolumeByFrequency:
 ASL A
 BCC $0FB0
 EOR A,#$FF
@@ -1110,6 +1172,7 @@ MOV Y,$B1+X
 MUL YA
 MOV A,Y
 EOR A,#$FF
+SPCEngine_ApplyVolumeScale:
 MOV Y,$49
 MUL YA
 MOV A,$0210+X
@@ -1122,6 +1185,7 @@ MOV A,Y
 MOV $0271+X,A
 RET
 
+SPCEngine_ProcessTimerTick:
 MOV Y,$09
 MOV A,$01
 MOV $09,A
@@ -1183,6 +1247,7 @@ ASL $38
 BNE $1014
 RET
 
+SPCEngine_HandleUpload:
 MOV X,#$FE
 MOV $F4,X
 CMP X,$F4
@@ -1221,7 +1286,11 @@ DECW $1C
 BNE $106E
 BRA $103E
 
-; $1081
+; Data tables used by the engine.
+; $1081: 8-byte blocks of voice register values.
+; $10A0/$10AA: startup DSP register addresses and value pointers.
+; $10E7: 0-127 volume/envelope curve.
+SPCEngine_DataTables:
 db $7F, $00, $00, $00, $00, $00, $00, $00
 db $58, $BF, $DB, $F0, $FE, $07, $0C, $0C
 db $0C, $21, $2B, $2B, $13, $FE, $F3, $F9

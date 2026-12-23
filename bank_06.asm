@@ -56,6 +56,8 @@ DATA8_06807E:
     db $5B,$C5,$33,$A0,$00,$C0,$2F,$81;$06811A |
     db $06,$C0,$40,$81,$06,$0F,$03,$66;$068122 |
     db $81,$AD,$81,$EC,$81        ;$06812A |
+; Select an object's draw callback from a table and set its initial timer.
+InitializeObjectDrawCallback:
     LDX.W Obj_VAR2,Y              ;$06812F |
     LDA.L UNREACH_068074,X        ;$068132 |
     STA.W Obj_DrawCallback,Y      ;$068136 |
@@ -67,6 +69,8 @@ DATA8_06807E:
     STA.W Obj_VAR3,Y              ;$068147 |
     LSR A                         ;$06814A |
     RTL                           ;$06814B |
+; Negate X movement when the object's direction variable is negative.
+MirrorObjectHorizontalMovement:
     LDA.W Obj_VAR1,Y              ;$06814C |
     BPL CODE_068165               ;$06814F |
     LDA.W Obj_XSpeed,Y            ;$068151 |

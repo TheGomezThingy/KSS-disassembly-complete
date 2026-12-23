@@ -85,7 +85,7 @@ AS_InitializeFileSelect:
     %AS_ASMCall(ReadPlaySFX, $01)       ; SFX to play when the files stop moving
         db $07
     %AS_SpriteMap($CC96AF)
-    %AS_OnTickCallback(CODE_879123)
+    %AS_OnTickCallback(FileSelect_SetSlotCursorPosition)
     %AS_ASMCall(CODE_078E67, $01)
     %AS_SetPose_imm8($07, $00)
     %AS_ASMCall(CODE_078F6A, $01)
@@ -99,18 +99,18 @@ AS_FileSelectMainLoop:
         AS_FileSelected)
 
 AS_FileDeletePrompt:
-    %AS_ASMCall(CODE_878F03, $00)
+    %AS_ASMCall(FileSelect_IsSlotEmpty, $00)
     %AS_JEQ(AS_FileSelectMainLoop)
     %AS_ASMCall(ReadPlaySFX, $00)
         db $46
     %AS_OnTickCallback(CODE_FL_008F63)
     %AS_SetPose_imm8($FF, $00)
-    %AS_ASMCall(CODE_878F80, $00)
+    %AS_ASMCall(FileSelect_EnableColorMath, $00)
     %AS_ASMCall(CODE_878F38, $00)
 
 AS_DeletePrompt_1:
     %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_ASMCall(FileSelect_GetDeletePromptChoice, $00)
     %AS_MultiJMP(AS_DeletePrompt_1,
     AS_ReturnToMainLoop,
     AS_DeleteYes_1)
@@ -120,7 +120,7 @@ AS_DeleteYes_1:
 
 AS_DeletePrompt_2:
     %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_ASMCall(FileSelect_GetDeletePromptChoice, $00)
     %AS_MultiJMP(AS_DeletePrompt_2,
     AS_ReturnToMainLoop,
     AS_DeleteYes_2)
@@ -130,7 +130,7 @@ AS_DeleteYes_2:
 
 AS_DeletePrompt_3:
     %AS_Wait($01)
-    %AS_ASMCall(CODE_878F4D, $00)
+    %AS_ASMCall(FileSelect_GetDeletePromptChoice, $00)
     %AS_MultiJMP(AS_DeletePrompt_3,
     AS_ReturnToMainLoop,
     AS_ExecuteFileDeletion)
@@ -138,15 +138,15 @@ AS_DeletePrompt_3:
 AS_ExecuteFileDeletion:
     %AS_ASMCall(ReadPlayMusic, $00)
         db $0C
-    %AS_ASMCall(CODE_878F21, $00)
+    %AS_ASMCall(FileSelect_EraseSlot, $00)
     %AS_ASMCall(ReadPlayMusic, $00)
         db $00
 
 AS_ReturnToMainLoop:
     %AS_ASMCall(CODE_078F6A, $01)
-    %AS_OnTickCallback(CODE_879123)
+    %AS_OnTickCallback(FileSelect_SetSlotCursorPosition)
     %AS_SetPose_imm8($07, $00)
-    %AS_ASMCall(CODE_878F9F, $00)
+    %AS_ASMCall(FileSelect_DisableColorMath, $00)
     %AS_JMP(AS_FileSelectMainLoop)
 
 AS_FileSelected:
@@ -652,7 +652,7 @@ CODE_878ED3:
     LDA.W Obj_VAR0,Y              ;$078ED3 |
     ASL A                         ;$078ED6 |
     TAX                           ;$078ED7 |
-    LDA.L DATA16_0791ED,X         ;$078ED8 |
+    LDA.L FileSelect_SaveSlotOffsets,X         ;$078ED8 |
     STA.W SaveFile_Offset         ;$078EDC |
     LDA.W #$0000                  ;$078EDF |
     JSL.L CODE_FL_00EC42          ;$078EE2 |
@@ -668,11 +668,11 @@ CODE_878ED3:
     LDA.W #$0002                  ;$078EFF |
     RTL                           ;$078F02 |
 
-CODE_878F03:
+FileSelect_IsSlotEmpty:
     LDA.W Obj_VAR0,Y              ;$078F03 |
     ASL A                         ;$078F06 |
     TAX                           ;$078F07 |
-    LDA.L DATA16_0791ED,X         ;$078F08 |
+    LDA.L FileSelect_SaveSlotOffsets,X         ;$078F08 |
     TAX                           ;$078F0C |
     LDA.W $7F04,X                 ;$078F0D |
     SEC                           ;$078F10 |
@@ -685,7 +685,7 @@ CODE_878F03:
 CODE_878F20:
     RTL                           ;$078F20 |
 
-CODE_878F21:
+FileSelect_EraseSlot:
     LDA.W Obj_VAR0,Y              ;$078F21 |
     JSL.L EraseFile               ;$078F24 |
     LDA.W #$0000                  ;$078F28 |
@@ -709,7 +709,7 @@ CODE_878F45:
     JSL.L CODE_FL_01DE76          ;$078F48 |
     RTL                           ;$078F4C |
 
-CODE_878F4D:
+FileSelect_GetDeletePromptChoice:
     LDX.W #$0000                  ;$078F4D |
     LDA.W P1_Frame                ;$078F50 |
     BIT.W #$8080                  ;$078F53 |
@@ -740,7 +740,7 @@ DATA8_078F75:
 DATA8_078F7E:
     dw $0000                      ;$078F7E |
 
-CODE_878F80:
+FileSelect_EnableColorMath:
     LDA.W #$000F                  ;$078F80 |
     LDX.W #$000F                  ;$078F83 |
     LDY.W #$000F                  ;$078F86 |
@@ -754,7 +754,7 @@ CODE_878F80:
     REP #$20                      ;$078F9C |
     RTL                           ;$078F9E |
 
-CODE_878F9F:
+FileSelect_DisableColorMath:
     SEP #$20                      ;$078F9F |
     LDA.B #$00                    ;$078FA1 |
     STA.W CGADSUB_Settings        ;$078FA3 |
@@ -793,7 +793,7 @@ CODE_FL_078FE2:
     LDA.W Obj_VAR0,Y              ;$078FE2 |
     ASL A                         ;$078FE5 |
     TAX                           ;$078FE6 |
-    LDA.L DATA16_0791ED,X         ;$078FE7 |
+    LDA.L FileSelect_SaveSlotOffsets,X         ;$078FE7 |
     JSL.L CODE_FL_00EF94          ;$078FEB |
 
 CODE_FL_078FEF:
@@ -938,12 +938,12 @@ CODE_079103:
     JSL.L LoadDMATable            ;$07911E |
     RTL                           ;$079122 |
 
-CODE_879123:
+FileSelect_SetSlotCursorPosition:
     TXY                           ;$079123 |
     LDA.W Obj_VAR0,X              ;$079124 |
     ASL A                         ;$079127 |
     TAX                           ;$079128 |
-    LDA.L DATA16_079162,X         ;$079129 |
+    LDA.L FileSelect_SlotCursorXPositions,X         ;$079129 |
     STA.W Obj_XPosition,Y         ;$07912D |
     LDA.W #$0070                  ;$079130 |
     STA.W Obj_YPosition,Y         ;$079133 |
@@ -960,19 +960,19 @@ CODE_879143:
     JML.L SA1_ExecuteSNES         ;$07914C |
 CODE_879150:
     LDX.W $778C                   ;$079150 |
-    LDA.L DATA16_079168,X         ;$079153 |
+    LDA.L FileSelect_CursorColorsA,X         ;$079153 |
     STA.W $0608                   ;$079157 |
-    LDA.L DATA16_07916E,X         ;$07915A |
+    LDA.L FileSelect_CursorColorsB,X         ;$07915A |
     STA.W $060E                   ;$07915E |
     RTL                           ;$079161 |
 
-DATA16_079162:
+FileSelect_SlotCursorXPositions:
     dw $0030,$0080,$00D0          ;$079162 |
 
-DATA16_079168:
+FileSelect_CursorColorsA:
     dw $031F,$7F80,$7C16          ;$079168 |
 
-DATA16_07916E:
+FileSelect_CursorColorsB:
     dw $0000,$7FFF,$7C1F          ;$07916E |
 
 DATA16_079174:
@@ -983,7 +983,7 @@ CODE_07917D:
     LDA.W Obj_VAR0,Y              ;$07917D |
     ASL A                         ;$079180 |
     TAX                           ;$079181 |
-    LDA.L DATA16_0791ED,X         ;$079182 |
+    LDA.L FileSelect_SaveSlotOffsets,X         ;$079182 |
     STA.B IdentifySNES            ;$079186 |
     LDA.L DATA16_0791E7,X         ;$079188 |
     STA.W Obj_XPositionMirror,Y   ;$07918C |
@@ -998,7 +998,7 @@ CODE_87919B:
     LDA.W Obj_VAR0,Y              ;$07919E |
     ASL A                         ;$0791A1 |
     TAX                           ;$0791A2 |
-    LDA.L DATA16_0791ED,X         ;$0791A3 |
+    LDA.L FileSelect_SaveSlotOffsets,X         ;$0791A3 |
     TAX                           ;$0791A7 |
     LDA.W SaveFile_Subgame,X      ;$0791A8 |
     AND.W #$00FF                  ;$0791AB |
@@ -1039,7 +1039,7 @@ CODE_8791E2:
 DATA16_0791E7:
     dw $0000,$0050,$00A0          ;$0791E7 |
 
-DATA16_0791ED:
+FileSelect_SaveSlotOffsets:
     dw $0000,$004F,$009E          ;$0791ED |
 
 DATA16_0791F3:
@@ -1073,8 +1073,10 @@ CODE_FN_07920F:
     JSL.L CODE_FL_00AC57          ;$079233 |
     RTS                           ;$079237 |
 
-    ; Unused?? Unsure. Data consists of (what appears to be) a set of two bytes followed by a long, but honestly unsure how this data should be read.
-    ; It was never hit during extensive playtime.
+; Object placement table for the title screen (142 entries, 5 bytes each).
+; Entry format: type, signed X offset, signed Y offset, graphic ID, unknown byte.
+; Types are 0-3; the final entry has type 3. No direct pointer was found in the disassembled banks.
+ObjTable_TitleScreen:
     db $01,$FD,$00,$06,$3A,$01,$ED,$00;$079238 |
     db $04,$3A,$00,$ED,$F8,$10,$3A,$00;$079240 |
     db $05,$F8,$13,$3A,$00,$05,$F0,$03;$079248 |
@@ -1168,7 +1170,10 @@ CODE_FN_07920F:
 GFX_MainTitleScreenBackgroundCompressed:
     incbin "Graphics/MainTitleBackground (0794FE).bin"
 
-; Also unsure what this data could be. Are these all pointers? Some of this was also never hit after extensive playtime.
+; Palette data for the main title screen (6000 bytes).
+; 375 blocks of 16 bytes; each block holds 8 SNES 15-bit BGR colors.
+; No direct pointer was found in the disassembled banks.
+Pal_MainTitleScreenAnimation:
     db $F8,$7C,$BF,$7F,$FF,$7F,$BB,$7E;$07BE3D |
     db $DB,$7E,$DB,$7E,$DB,$7E,$DB,$7E;$07BE45 |
     db $DB,$7E,$DB,$7E,$DB,$7E,$DB,$7E;$07BE4D |
@@ -1919,7 +1924,8 @@ GFX_MainTitleScreenBackgroundCompressed:
     db $08,$54,$1A,$14,$00,$5E,$00,$55;$07D595 |
     db $E0,$06,$D7,$02,$E0,$5E,$40,$5E;$07D59D |
     db $A5,$5D,$0A,$5D,$91,$58,$09,$34;$07D5A5 |
-DATA8_07D5AD:
+; 16-color palette loaded at $5010 when the title screen starts.
+Pal_TitleScreenOverlay:
     db $5F,$1A,$FF,$7F,$00,$10,$04,$18;$07D5AD |
     db $08,$54,$1A,$14,$00,$5E,$00,$55;$07D5B5 |
     db $E0,$06,$B7,$02,$E0,$5E,$40,$5E;$07D5BD |
@@ -2489,7 +2495,7 @@ CODE_07DB0D:
     JSL.L LoadDMATable            ;$07DB13 |
     %LoadLongToAX(DATA8_07DE2B)
     JSL.L CODE_FL_D3E412          ;$07DB1D |
-    %LoadLongToAX(DATA8_07D5AD)
+    %LoadLongToAX(Pal_TitleScreenOverlay)
     LDY.W #$5010                  ;$07DB27 |
     JSL.L WritePal                ;$07DB2A |
     LDY.B $39                     ;$07DB2E |

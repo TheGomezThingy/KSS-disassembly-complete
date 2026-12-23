@@ -3,7 +3,7 @@ ORG $CA8000
     BEQ CODE_15800C               ;$CA8000 |
     STZ.W $7A73                   ;$CA8002 |
     JSL.L CODE_FL_CA81D7          ;$CA8005 |
-    JMP.W CODE_JP_158158          ;$CA8009 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8009 |
 
 CODE_15800C:
     LDA.W P1_Hold                 ;$CA800C |
@@ -13,7 +13,7 @@ CODE_15800C:
     LDY.W #$00CA                  ;$CA8017 |
     LDX.B $39                     ;$CA801A |
     JSL.L CODE_FL_008F64          ;$CA801C |
-    JMP.W CODE_JP_158158          ;$CA8020 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8020 |
 
 CODE_158023:
     LDA.W P1_Hold                 ;$CA8023 |
@@ -32,13 +32,13 @@ CODE_158023:
     JSL.L CODE_FL_008F64          ;$CA8045 |
 
 CODE_158049:
-    JMP.W CODE_JP_158158          ;$CA8049 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8049 |
     LDA.W P1_Hold                 ;$CA804C |
     AND.W #$C0C0                  ;$CA804F |
     BEQ CODE_15805E               ;$CA8052 |
     STZ.W $7A73                   ;$CA8054 |
     JSL.L CODE_FL_CA81D7          ;$CA8057 |
-    JMP.W CODE_JP_158158          ;$CA805B |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA805B |
 
 CODE_15805E:
     LDA.W P1_Hold                 ;$CA805E |
@@ -48,7 +48,7 @@ CODE_15805E:
     LDY.W #$00CA                  ;$CA8069 |
     LDX.B $39                     ;$CA806C |
     JSL.L CODE_FL_008F64          ;$CA806E |
-    JMP.W CODE_JP_158158          ;$CA8072 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8072 |
 
 CODE_158075:
     LDA.W P1_Hold                 ;$CA8075 |
@@ -65,7 +65,7 @@ CODE_158075:
     LDY.W #$00CA                  ;$CA8092 |
     LDX.B $39                     ;$CA8095 |
     JSL.L CODE_FL_008F64          ;$CA8097 |
-    JMP.W CODE_JP_158158          ;$CA809B |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA809B |
 
 CODE_15809E:
     LDA.W P1_Hold                 ;$CA809E |
@@ -89,13 +89,13 @@ CODE_1580B9:
     JSL.L CODE_FL_008F64          ;$CA80C1 |
 
 CODE_1580C5:
-    JMP.W CODE_JP_158158          ;$CA80C5 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA80C5 |
     LDA.W P1_Hold                 ;$CA80C8 |
     AND.W #$C0C0                  ;$CA80CB |
     BEQ CODE_1580DA               ;$CA80CE |
     STZ.W $7A73                   ;$CA80D0 |
     JSL.L CODE_FL_CA81D7          ;$CA80D3 |
-    JMP.W CODE_JP_158158          ;$CA80D7 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA80D7 |
 
 CODE_1580DA:
     LDA.W P1_Hold                 ;$CA80DA |
@@ -107,13 +107,13 @@ CODE_1580DA:
     JSL.L CODE_FL_008F64          ;$CA80EA |
 
 CODE_1580EE:
-    JMP.W CODE_JP_158158          ;$CA80EE |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA80EE |
     LDA.W P1_Hold                 ;$CA80F1 |
     AND.W #$C0C0                  ;$CA80F4 |
     BEQ CODE_158103               ;$CA80F7 |
     STZ.W $7A73                   ;$CA80F9 |
     JSL.L CODE_FL_CA81D7          ;$CA80FC |
-    JMP.W CODE_JP_158158          ;$CA8100 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8100 |
 
 CODE_158103:
     LDA.W P1_Hold                 ;$CA8103 |
@@ -125,13 +125,13 @@ CODE_158103:
     JSL.L CODE_FL_008F64          ;$CA8113 |
 
 CODE_158117:
-    JMP.W CODE_JP_158158          ;$CA8117 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8117 |
     LDA.W P1_Hold                 ;$CA811A |
     AND.W #$C0C0                  ;$CA811D |
     BEQ CODE_15812C               ;$CA8120 |
     STZ.W $7A73                   ;$CA8122 |
     JSL.L CODE_FL_CA81D7          ;$CA8125 |
-    JMP.W CODE_JP_158158          ;$CA8129 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8129 |
 
 CODE_15812C:
     LDA.W P1_Hold                 ;$CA812C |
@@ -143,16 +143,16 @@ CODE_15812C:
     JSL.L CODE_FL_008F64          ;$CA813C |
 
 CODE_158140:
-    JMP.W CODE_JP_158158          ;$CA8140 |
-    JMP.W CODE_JP_158158          ;$CA8143 |
-    JMP.W CODE_JP_158158          ;$CA8146 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8140 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8143 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8146 |
     LDA.W #$7D58                  ;$CA8149 |
     LDY.W #$00CA                  ;$CA814C |
     LDX.B $39                     ;$CA814F |
     JSL.L CODE_FL_008F64          ;$CA8151 |
-    JMP.W CODE_JP_158158          ;$CA8155 |
+    JMP.W CorkboardInput_UpdateCursorPulse          ;$CA8155 |
 
-CODE_JP_158158:
+CorkboardInput_UpdateCursorPulse:
     LDY.B $39                     ;$CA8158 |
     LDA.W Obj_VAR4,Y              ;$CA815A |
     INC A                         ;$CA815D |
@@ -164,11 +164,11 @@ CODE_JP_158158:
     LSR A                         ;$CA8167 |
     ASL A                         ;$CA8168 |
     TAX                           ;$CA8169 |
-    LDA.L DATA16_CA8172,X         ;$CA816A |
+    LDA.L CorkboardInput_CursorPulseTable,X         ;$CA816A |
     STA.W Obj_Pose,Y              ;$CA816E |
     RTL                           ;$CA8171 |
 
-DATA16_CA8172:
+CorkboardInput_CursorPulseTable:
     dw $0000,$0001,$0002,$0001    ;$CA8172 |
 
     LDA.W $7A67                   ;$CA817A |
@@ -2973,7 +2973,7 @@ CODE_15AF2E:
 CODE_15AF31:
     JSL.L CODE_FL_00CE43          ;$CAAF31 |
     LDA.W #$000A                  ;$CAAF35 |
-    JSR.W CODE_FN_15B92A          ;$CAAF38 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAAF38 |
     JSL.L CODE_FL_CAB90B          ;$CAAF3B |
     LDA.W #$0004                  ;$CAAF3F |
 
@@ -3073,7 +3073,7 @@ DATA16_CAB013:
     LDX.W Obj_VAR4,Y              ;$CAB023 |
     LDA.L DATA8_CAB034,X          ;$CAB026 |
     AND.W #$00FF                  ;$CAB02A |
-    JSR.W CODE_FN_15B92A          ;$CAB02D |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB02D |
     JML.L CODE_FL_CAB90B          ;$CAB030 |
 
 DATA8_CAB034:
@@ -3692,10 +3692,10 @@ CODE_95B5A1:
     db $00,$00,$01                ;$CAB603 |
     LDA.W $7A83                   ;$CAB606 |
     BEQ CODE_95B62F               ;$CAB609 |
-    JSR.W CODE_FN_15B66A          ;$CAB60B |
+    JSR.W CorkboardCursor_HandleDirectionInput          ;$CAB60B |
     JSR.W CODE_FN_15B630          ;$CAB60E |
-    JSR.W CODE_FN_15B63C          ;$CAB611 |
-    JSR.W CODE_FN_15B65B          ;$CAB614 |
+    JSR.W CorkboardCursor_UpdatePosition          ;$CAB611 |
+    JSR.W CorkboardCursor_UpdatePose          ;$CAB614 |
     LDA.W $7A91                   ;$CAB617 |
     CMP.W $7A87                   ;$CAB61A |
     BEQ CODE_95B62F               ;$CAB61D |
@@ -3717,7 +3717,7 @@ CODE_FN_15B630:
 CODE_95B63B:
     RTS                           ;$CAB63B |
 
-CODE_FN_15B63C:
+CorkboardCursor_UpdatePosition:
     LDY.B $39                     ;$CAB63C |
     LDA.W $7A91                   ;$CAB63E |
     ASL A                         ;$CAB641 |
@@ -3733,7 +3733,7 @@ CODE_FN_15B63C:
     STA.W Obj_YPositionMirror,Y   ;$CAB657 |
     RTS                           ;$CAB65A |
 
-CODE_FN_15B65B:
+CorkboardCursor_UpdatePose:
     LDY.B $39                     ;$CAB65B |
     LDA.W $7A91                   ;$CAB65D |
     ASL A                         ;$CAB660 |
@@ -3742,7 +3742,7 @@ CODE_FN_15B65B:
     STA.W Obj_Pose,Y              ;$CAB666 |
     RTS                           ;$CAB669 |
 
-CODE_FN_15B66A:
+CorkboardCursor_HandleDirectionInput:
     LDA.W P1_Repeat               ;$CAB66A |
     XBA                           ;$CAB66D |
     AND.W #$000F                  ;$CAB66E |
@@ -3989,7 +3989,7 @@ CODE_95B89C:
     LDA.B IdentifySNES            ;$CAB89C |
     STA.W $7A85                   ;$CAB89E |
     RTL                           ;$CAB8A1 |
-    JSR.W CODE_FN_15B92A          ;$CAB8A2 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8A2 |
     JSL.L CODE_FL_CAB90B          ;$CAB8A5 |
     RTL                           ;$CAB8A9 |
     LDA.W $7A85                   ;$CAB8AA |
@@ -4010,39 +4010,39 @@ PTR16_15B8B7:
 
 CODE_15B8C3:
     LDA.W #$0007                  ;$CAB8C3 |
-    JSR.W CODE_FN_15B92A          ;$CAB8C6 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8C6 |
 
 CODE_15B8C9:
     LDA.W #$0006                  ;$CAB8C9 |
-    JSR.W CODE_FN_15B92A          ;$CAB8CC |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8CC |
 
 CODE_15B8CF:
     LDA.W #$0005                  ;$CAB8CF |
-    JSR.W CODE_FN_15B92A          ;$CAB8D2 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8D2 |
 
 CODE_15B8D5:
     LDA.W #$0004                  ;$CAB8D5 |
-    JSR.W CODE_FN_15B92A          ;$CAB8D8 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8D8 |
 
 CODE_15B8DB:
     LDA.W #$0003                  ;$CAB8DB |
-    JSR.W CODE_FN_15B92A          ;$CAB8DE |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8DE |
 
 CODE_15B8E1:
     LDA.W #$0002                  ;$CAB8E1 |
-    JSR.W CODE_FN_15B92A          ;$CAB8E4 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8E4 |
     LDA.W #$0001                  ;$CAB8E7 |
-    JSR.W CODE_FN_15B92A          ;$CAB8EA |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8EA |
     LDA.W #$0000                  ;$CAB8ED |
-    JSR.W CODE_FN_15B92A          ;$CAB8F0 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8F0 |
     LDA.W #$0008                  ;$CAB8F3 |
-    JSR.W CODE_FN_15B92A          ;$CAB8F6 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8F6 |
     LDA.W #$0009                  ;$CAB8F9 |
-    JSR.W CODE_FN_15B92A          ;$CAB8FC |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB8FC |
     LDA.W #$000A                  ;$CAB8FF |
-    JSR.W CODE_FN_15B92A          ;$CAB902 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB902 |
     LDA.W $7A91                   ;$CAB905 |
-    JSR.W CODE_FN_15B92A          ;$CAB908 |
+    JSR.W Corkboard_WritePanelGFX          ;$CAB908 |
     SEP #$20                      ;$CAB90B |
     LDA.B #$03                    ;$CAB90D |
     STA.B $31                     ;$CAB90F |
@@ -4057,7 +4057,7 @@ CODE_15B8E1:
     STA.B CameraX_TileMirror                     ;$CAB924 |
     JML.L WriteToDMABuffer     ;$CAB926 |
 
-CODE_FN_15B92A:
+Corkboard_WritePanelGFX:
     ASL A                         ;$CAB92A |
     STA.B $4B                     ;$CAB92B |
     LDA.W #$B938                  ;$CAB92D |

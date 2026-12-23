@@ -82,6 +82,15 @@
         <sys:Item Key="12484762" Value="Giant pointer list to level layout data." />
         <sys:Item Key="12486041" Value="Pointers to compressed tileset graphics" />
         <sys:Item Key="12487013" Value="Compressed Graphics Start" />
+        <sys:Item Key="163840" Value="Bank 02: full source coverage and byte match verified. Label pass started; most labels are still automatic." />
+        <sys:Item Key="229376" Value="Bank 03: full source coverage and byte match verified. Label pass started; most labels are still automatic." />
+        <sys:Item Key="294912" Value="Bank 04: full source coverage and byte match verified. Label pass started; most labels are still automatic." />
+        <sys:Item Key="360448" Value="Bank 05: full source coverage and byte match verified. Label pass started; most labels are still automatic." />
+        <sys:Item Key="425984" Value="Bank 06: full source coverage and byte match verified. Label pass started; most labels are still automatic." />
+        <sys:Item Key="491520" Value="Bank 07: full source coverage and byte match verified. Open data notes resolved; file-select labels added." />
+        <sys:Item Key="13271040" Value="Bank 15: full source coverage and byte match verified. Corkboard cursor and GFX labels added." />
+        <sys:Item Key="496184" Value="Object placement table for the title screen: 142 entries of 5 bytes (type, signed X offset, signed Y offset, graphic ID, unknown byte)." />
+        <sys:Item Key="507453" Value="Palette data for the main title screen: 375 blocks of 16 bytes, each holding 8 SNES 15-bit colors." />
       </Comments>
       <Labels>
         <sys:Item Key="0">
@@ -11815,13 +11824,13 @@
           <Value exs:type="ns1:Label" Name="CODE_878ED3" Comment="" />
         </sys:Item>
         <sys:Item Key="495363">
-          <Value exs:type="ns1:Label" Name="CODE_878F03" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_IsSlotEmpty" Comment="" />
         </sys:Item>
         <sys:Item Key="495392">
           <Value exs:type="ns1:Label" Name="CODE_878F20" Comment="" />
         </sys:Item>
         <sys:Item Key="495393">
-          <Value exs:type="ns1:Label" Name="CODE_878F21" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_EraseSlot" Comment="" />
         </sys:Item>
         <sys:Item Key="495416">
           <Value exs:type="ns1:Label" Name="CODE_878F38" Comment="" />
@@ -11836,7 +11845,7 @@
           <Value exs:type="ns1:Label" Name="CODE_878F45" Comment="" />
         </sys:Item>
         <sys:Item Key="495437">
-          <Value exs:type="ns1:Label" Name="CODE_878F4D" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_GetDeletePromptChoice" Comment="" />
         </sys:Item>
         <sys:Item Key="495455">
           <Value exs:type="ns1:Label" Name="CODE_878F5F" Comment="" />
@@ -11854,10 +11863,10 @@
           <Value exs:type="ns1:Label" Name="DATA8_078F7E" Comment="" />
         </sys:Item>
         <sys:Item Key="495488">
-          <Value exs:type="ns1:Label" Name="CODE_878F80" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_EnableColorMath" Comment="" />
         </sys:Item>
         <sys:Item Key="495519">
-          <Value exs:type="ns1:Label" Name="CODE_878F9F" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_DisableColorMath" Comment="" />
         </sys:Item>
         <sys:Item Key="495529">
           <Value exs:type="ns1:Label" Name="CODE_078FA9" Comment="" />
@@ -11917,7 +11926,7 @@
           <Value exs:type="ns1:Label" Name="CODE_079103_loop" Comment="" />
         </sys:Item>
         <sys:Item Key="495907">
-          <Value exs:type="ns1:Label" Name="CODE_879123" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_SetSlotCursorPosition" Comment="" />
         </sys:Item>
         <sys:Item Key="495939">
           <Value exs:type="ns1:Label" Name="CODE_879143" Comment="" />
@@ -11926,13 +11935,13 @@
           <Value exs:type="ns1:Label" Name="CODE_879150" Comment="" />
         </sys:Item>
         <sys:Item Key="495970">
-          <Value exs:type="ns1:Label" Name="DATA16_079162" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_SlotCursorXPositions" Comment="" />
         </sys:Item>
         <sys:Item Key="495976">
-          <Value exs:type="ns1:Label" Name="DATA16_079168" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_CursorColorsA" Comment="" />
         </sys:Item>
         <sys:Item Key="495982">
-          <Value exs:type="ns1:Label" Name="DATA16_07916E" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_CursorColorsB" Comment="" />
         </sys:Item>
         <sys:Item Key="495988">
           <Value exs:type="ns1:Label" Name="DATA16_079174" Comment="" />
@@ -11956,7 +11965,7 @@
           <Value exs:type="ns1:Label" Name="DATA16_0791E7" Comment="" />
         </sys:Item>
         <sys:Item Key="496109">
-          <Value exs:type="ns1:Label" Name="DATA16_0791ED" Comment="" />
+          <Value exs:type="ns1:Label" Name="FileSelect_SaveSlotOffsets" Comment="" />
         </sys:Item>
         <sys:Item Key="496115">
           <Value exs:type="ns1:Label" Name="DATA16_0791F3" Comment="" />
@@ -11971,7 +11980,7 @@
           <Value exs:type="ns1:Label" Name="GFX_MainTitleScreenBackgroundCompressed" Comment="" />
         </sys:Item>
         <sys:Item Key="513453">
-          <Value exs:type="ns1:Label" Name="DATA8_07D5AD" Comment="" />
+          <Value exs:type="ns1:Label" Name="Pal_TitleScreenOverlay" Comment="" />
         </sys:Item>
         <sys:Item Key="513528">
           <Value exs:type="ns1:Label" Name="CODE_87D5F8" Comment="" />
@@ -13828,10 +13837,10 @@
           <Value exs:type="ns1:Label" Name="CODE_158140" Comment="" />
         </sys:Item>
         <sys:Item Key="13271384">
-          <Value exs:type="ns1:Label" Name="CODE_JP_158158" Comment="" />
+          <Value exs:type="ns1:Label" Name="CorkboardInput_UpdateCursorPulse" Comment="" />
         </sys:Item>
         <sys:Item Key="13271410">
-          <Value exs:type="ns1:Label" Name="DATA8_CA8172" Comment="" />
+          <Value exs:type="ns1:Label" Name="CorkboardInput_CursorPulseTable" Comment="" />
         </sys:Item>
         <sys:Item Key="13271469">
           <Value exs:type="ns1:Label" Name="CODE_1581AD" Comment="" />
@@ -14554,13 +14563,13 @@
           <Value exs:type="ns1:Label" Name="CODE_95B63B" Comment="" />
         </sys:Item>
         <sys:Item Key="13284924">
-          <Value exs:type="ns1:Label" Name="CODE_FN_15B63C" Comment="" />
+          <Value exs:type="ns1:Label" Name="CorkboardCursor_UpdatePosition" Comment="" />
         </sys:Item>
         <sys:Item Key="13284955">
-          <Value exs:type="ns1:Label" Name="CODE_FN_15B65B" Comment="" />
+          <Value exs:type="ns1:Label" Name="CorkboardCursor_UpdatePose" Comment="" />
         </sys:Item>
         <sys:Item Key="13284970">
-          <Value exs:type="ns1:Label" Name="CODE_FN_15B66A" Comment="" />
+          <Value exs:type="ns1:Label" Name="CorkboardCursor_HandleDirectionInput" Comment="" />
         </sys:Item>
         <sys:Item Key="13285032">
           <Value exs:type="ns1:Label" Name="CODE_95B6A8" Comment="" />
@@ -14671,7 +14680,7 @@
           <Value exs:type="ns1:Label" Name="CODE_FL_CAB90B" Comment="" />
         </sys:Item>
         <sys:Item Key="13285674">
-          <Value exs:type="ns1:Label" Name="CODE_FN_15B92A" Comment="" />
+          <Value exs:type="ns1:Label" Name="Corkboard_WritePanelGFX" Comment="" />
         </sys:Item>
         <sys:Item Key="13285693">
           <Value exs:type="ns1:Label" Name="PTR16_15B93D" Comment="" />
@@ -24494,6 +24503,33 @@
         </sys:Item>
         <sys:Item Key="16777070">
           <Value exs:type="ns1:Label" Name="Level_ReactorBoss" Comment="" />
+        </sys:Item>
+        <sys:Item Key="163880">
+          <Value exs:type="ns1:Label" Name="Kirby_UpdateAbilityState" Comment="" />
+        </sys:Item>
+        <sys:Item Key="164050">
+          <Value exs:type="ns1:Label" Name="Kirby_AbilityStateTable" Comment="" />
+        </sys:Item>
+        <sys:Item Key="229376">
+          <Value exs:type="ns1:Label" Name="AS_SpawnObjectAtOffset" Comment="" />
+        </sys:Item>
+        <sys:Item Key="294929">
+          <Value exs:type="ns1:Label" Name="Helper_Initialize" Comment="" />
+        </sys:Item>
+        <sys:Item Key="360762">
+          <Value exs:type="ns1:Label" Name="CalculateAverageObjectPosition" Comment="" />
+        </sys:Item>
+        <sys:Item Key="426287">
+          <Value exs:type="ns1:Label" Name="InitializeObjectDrawCallback" Comment="" />
+        </sys:Item>
+        <sys:Item Key="426316">
+          <Value exs:type="ns1:Label" Name="MirrorObjectHorizontalMovement" Comment="" />
+        </sys:Item>
+        <sys:Item Key="496184">
+          <Value exs:type="ns1:Label" Name="ObjTable_TitleScreen" Comment="" />
+        </sys:Item>
+        <sys:Item Key="507453">
+          <Value exs:type="ns1:Label" Name="Pal_MainTitleScreenAnimation" Comment="" />
         </sys:Item>
       </Labels>
       <RomBytes>

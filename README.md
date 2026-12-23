@@ -12,6 +12,10 @@ Since this is currently a work in progress disassembly, you will need an origina
 # Status
 The build includes 12 bank source files. Together they cover 14 of the 128 bank slots.
 - Banks 00-07, 15, and BE-BF have full bank coverage in the source and re-assemble to matching bytes. They still need more descriptive labels in many areas.
+- Label pass started for Milestone 2. Bank 07's two open data notes are resolved: $079238 is a 142-entry object placement table (5 bytes per entry), and $07BE3D is 6000 bytes of palette data (375 blocks of 16 bytes). File-select helper and cursor data labels were added.
+- Bank 15 has descriptive corkboard labels for cursor pulse, cursor input, cursor position/pose, and panel graphics dispatch.
+- Banks 02-06 have first descriptive labels for ability state dispatch, the ActionScript offset-spawn helper, helper initialization, average-position calculation, and draw callbacks. Most labels in these banks are still automatic.
+- The SPC engine now has labels for its main loops, voice processing, sequence command table and handlers, DSP writes, and upload protocol. Notes/spc.txt records the upload header and engine layout.
 - Bank 16 is only partly covered. The current file ends at $CB94D9, and the boundary between banks 16 and 17 still needs work.
 - Banks 88-89 contain the SPC engine and some music data, but gaps remain.
 - The other banks have not been disassembled yet.
