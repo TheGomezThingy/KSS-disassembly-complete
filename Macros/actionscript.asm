@@ -241,7 +241,7 @@ macro AS_AddLayerYOffset(imm8, imm16)
 endmacro
 
 macro AS_ResetBackgroundScroll(imm8)
-    db $2D, <imm8>
+    db $2E, <imm8>
 endmacro
 
 macro AS_SetBackgroundXScroll(imm8, imm16)

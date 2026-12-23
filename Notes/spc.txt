@@ -1,11 +1,29 @@
-Bank 88
+Bank 88-89 (mapped to the lower and upper halves of bank E4)
 
-unsure what's up here (yet)
+The bank contains music data and the SPC700 sound engine.
 
-$E40A3E - 0x09FC (size of the SPC code)
-$E40A40 - 0x0700 write location?
-
-$E40A42 - SPC code start
-
+Upload header:
+$E40A3E - 0x09FC (size of the SPC engine block)
+$E40A40 - 0x0700 (SPC destination address)
+$E40A42 - SPC engine data start (copied to SPC $0700)
 $E4143E - 0x0000 (denotes end of transfer)
-$E41440 - 0x0700 jump location written to $0000 on the SPC
+$E41440 - 0x0700 (SPC jump address written to $0000 on the SPC)
+
+SPC memory layout:
+$0700-$10FC - engine block (code, handlers, and tables)
+$1081-$10FB - data tables used by the engine
+$10E7-$10FB - 0-127 volume/envelope curve
+
+Main entry points in SPC_Engine.asm:
+$0700 - SPCEngine_Start: clear zero page and initialize ports and DSP
+$0732 - SPCEngine_MainLoop
+$0840 - SPCEngine_WriteVoicePitch
+$091D - SPCEngine_ProcessPortCommand
+$0AA4 - SPCEngine_DispatchSequenceCommand
+$0AC0 - SPCEngine_SequenceCommandTable (27 handlers for commands $E0-$FA)
+$0AF6 - SPCEngine_SequenceCommandData (27 bytes, one per command)
+$0D6C - SPCEngine_UpdateVoiceOutput
+$0E3D - SPCEngine_ProcessVoiceSequence
+$0F25 - SPCEngine_UpdateVoice
+$0FC8 - SPCEngine_ProcessTimerTick
+$103A - SPCEngine_HandleUpload

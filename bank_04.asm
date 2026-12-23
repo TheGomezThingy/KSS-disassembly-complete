@@ -6,6 +6,8 @@ DATA8_048000:
     db $16,$EC,$A6,$40,$FF,$1B,$86,$73;$048000 |
     db $00,$FF,$02,$01,$03,$11,$80,$04;$048008 |
     db $01                        ;$048010 |
+; Set up a helper object's fields, graphics, and initial state.
+Helper_Initialize:
     LDA.W Obj_VAR0,Y              ;$048011 |
     JSL.L CODE_FL_029D2F          ;$048014 |
     JSL.L CODE_FL_03A28B          ;$048018 |

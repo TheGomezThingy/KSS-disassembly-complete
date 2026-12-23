@@ -12,6 +12,8 @@ DATA8_028000:
     db $88                        ;$028025 |	Unused?
     db $03                        ;$028026 |	Unused?
     db $01                        ;$028027 |	Unused?
+; Update Kirby's ability state and select the next ability-specific handler.
+Kirby_UpdateAbilityState:
     LDA.W $73A6                   ;$028028 |
     BEQ CODE_028035               ;$02802B |
     JSL.L CODE_FL_03A4FB          ;$02802D |
@@ -80,11 +82,11 @@ CODE_0280BE:
     LDX.W #$0000                  ;$0280BE |
     JSL.L CODE_FL_038DBA          ;$0280C1 |
     LDX.W $748D,Y                 ;$0280C5 |
-    LDA.L DATA8_0280D2,X          ;$0280C8 |
+    LDA.L Kirby_AbilityStateTable,X          ;$0280C8 |
     STA.W Obj_TickCallbackAddr,Y  ;$0280CC |
-    JMP.W (DATA8_0280D2,X)        ;$0280CF |
+    JMP.W (Kirby_AbilityStateTable,X)        ;$0280CF |
 
-DATA8_0280D2:
+Kirby_AbilityStateTable:
     db $E2,$80,$5D,$81,$DC,$80,$DF,$80;$0280D2 |
     db $DF,$80,$4C,$37,$91        ;$0280DA |
     JMP.W CODE_JP_028CB3          ;$0280DF |
