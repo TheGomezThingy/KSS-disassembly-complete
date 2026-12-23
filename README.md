@@ -10,9 +10,16 @@ Since this is currently a work in progress disassembly, you will need an origina
 5. You should now have "out.sfc" which is the assembled file. The batch file will notify if the assembled ROM matches.
 
 # Status
-Banks 00, 01, and BE are "complete", though still need proper labelling in several areas. Bank 16 is complete, though can use more labelling for better readability. The rest of the banks have yet to be disassembled.
+The build includes 12 bank source files. Together they cover 14 of the 128 bank slots.
+- Banks 00-07, 15, and BE-BF have full bank coverage in the source and re-assemble to matching bytes. They still need more descriptive labels in many areas.
+- Bank 16 is only partly covered. The current file ends at $CB94D9, and the boundary between banks 16 and 17 still needs work.
+- Banks 88-89 contain the SPC engine and some music data, but gaps remain.
+- The other banks have not been disassembled yet.
 
 # Contribution
 Anyone can contribute to this project. Most of this disassembly is being done through [DiztinGUIsh](https://github.com/DizTools/DiztinGUIsh) and Mesen's CDL, though any other disassembly tools are permitted.
 
 There are no plans to use LLMs or generative AI to assist in the process of this disassembly in any form.
+
+# License
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
